@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Best Trades — Quiet Fund</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0d0d0d; color: #e8e8e8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.5; }
+    a { color: #4a9eff; text-decoration: none; }
+
+    .container { max-width: 640px; margin: 0 auto; padding: 16px; }
+
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #252525; margin-bottom: 20px; }
+    .logo { font-size: 18px; font-weight: 700; letter-spacing: 0.08em; }
+    .logo span { color: #4a9eff; }
+    .back { font-size: 13px; color: #666; }
+
+    /* Trade cards */
+    .trade-card { background: #1a1a1a; border: 1px solid #333; border-radius: 12px; padding: 20px; margin-bottom: 16px; cursor: pointer; transition: border-color 0.15s; }
+    .trade-card:hover, .trade-card.active { border-color: #4a9eff; }
+    .trade-card .rank { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .trade-card .game { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .trade-card .profit-row { display: flex; gap: 16px; margin-bottom: 12px; }
+    .trade-card .profit-box { flex: 1; background: #0d0d0d; border-radius: 8px; padding: 10px 12px; text-align: center; }
+    .trade-card .profit-box .label { font-size: 10px; color: #666; text-transform: uppercase; letter-spacing: 0.05em; }
+    .trade-card .profit-box .val { font-size: 22px; font-weight: 800; }
+    .trade-card .profit-box .val.green { color: #22c55e; }
+    .trade-card .profit-box .val.yellow { color: #eab308; }
+    .trade-card .profit-box .val.blue { color: #4a9eff; }
+    .trade-card .bet-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px solid #252525; font-size: 13px; }
+    .trade-card .bet-row:first-child { border-top: none; }
+    .trade-card .bet-row .book { color: #888; }
+    .trade-card .bet-row .detail { font-weight: 600; }
+    .trade-card .bet-row .detail.green { color: #22c55e; }
+    .trade-card .grade-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; margin-top: 8px; }
+    .grade-C { background: #eab30822; color: #eab308; }
+    .grade-Cplus { background: #84cc1622; color: #84cc16; }
+    .grade-B { background: #4a9eff22; color: #4a9eff; }
+    .grade-Bplus { background: #22c55e22; color: #22c55e; }
+
+    /* Expanded details */
+    .trade-details { display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid #333; }
+    .trade-card.open .trade-details { display: block; }
+    .trade-details h4 { font-size: 12px; color: #888; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+    .detail-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; }
+    .detail-row .dl { color: #888; }
+    .detail-row .dv { font-weight: 600; }
+    .detail-row .dv.green { color: #22c55e; }
+
+    .place-btn { background: #22c55e; border: none; color: #000; font-size: 14px; font-weight: 700; padding: 12px 24px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 14px; }
+    .place-btn:hover { opacity: 0.9; }
+
+    .copy-btn { background: #4a9eff; border: none; color: #000; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 8px; }
+    .copy-btn:hover { opacity: 0.9; }
+    .copy-msg { font-size: 12px; color: #22c55e; text-align: center; margin-top: 6px; display: none; }
+
+    .slip { background: #0d0d0d; border: 1px solid #333; border-radius: 6px; padding: 12px; font-family: monospace; font-size: 12px; color: #888; white-space: pre-wrap; margin-top: 10px; display: none; line-height: 1.6; }
+
+    .warning { background: #eab30818; border: 1px solid #eab30844; border-radius: 8px; padding: 12px 16px; font-size: 12px; color: #eab308; margin-bottom: 20px; }
+
+    .footer { text-align: center; padding: 20px 0; font-size: 11px; color: #444; border-top: 1px solid #252525; }
+
+    .empty { text-align: center; padding: 40px; color: #555; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">QUIET <span>FUND</span></div>
+      <a class="back" href="index.html">← Back</a>
+    </div>
+
+    <div id="tradeList"></div>
+
+    <div id="detailView" style="display:none;"></div>
+
+    <div class="warning">
+      ⚠ <strong>Sample data only.</strong> These odds come from a demo feed, not live markets. Real odds change every second. Always verify the price at your sportsbook before placing — if the odds don't match, the profit is not guaranteed.
+    </div>
+
+    <div class="footer">
+      <a href="index.html">Quiet Fund</a> · Sample data only · 21+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+      const Odds = globalThis.Odds;
+      const Hedge = globalThis.Hedge;
+      const DemoData = globalThis.DemoData;
+
+      const feed = DemoData.getFeed();
+      const bonuses = DemoData.getSavedBonuses();
+      const ctx = { balances: DemoData.getBalances(), bankroll: 10000 };
+      const opps = Hedge.findOpportunities(bonuses, feed, ctx);
+
+      // Score trades: positive EV, sorted by ROI (profit per $ cash risked)
+      const trades = opps.map(o => {
+        const e = Hedge.evaluate(o, 1, ctx);
+        // Cash risked = sum of all non-credit stakes
+        const cashRisk = e.legs.reduce((s, l) => s + (l.credit > 0 ? 0 : (l.stake || 0)), 0);
+        const roi = cashRisk > 0 ? e.ev / cashRisk : (e.ev > 0 ? Infinity : 0);
+        return { opp: o, ev: e, cashRisk, roi };
+      })
+      .filter(x => x.ev.ev > 0 && x.roi > 0)
+      .sort((a, b) => b.roi - a.roi);
+
+      if (trades.length === 0) {
+        document.getElementById('tradeList').innerHTML = '<div class="empty">No profitable trades found. Add bonuses in Settings → Add Your Own Bonus.</div>';
+        return;
+      }
+
+      function amStr(odds) {
+        return typeof odds === 'number' ? (odds > 0 ? '+' : '') + odds : String(odds);
+      }
+
+      function gradeClass(g) { return 'grade-' + g.replace('+', 'plus'); }
+
+      function renderList() {
+        document.getElementById('detailView').style.display = 'none';
+        document.getElementById('tradeList').style.display = 'block';
+
+        document.getElementById('tradeList').innerHTML = trades.map((t, i) => {
+          const e = t.ev, l0 = e.legs[0], l1 = e.legs[1];
+          const book0 = DemoData.getBooks()[l0.bookId]?.name || l0.bookId;
+          const book1 = DemoData.getBooks()[l1.bookId]?.name || l1.bookId;
+          const stake0 = l0.credit > 0 ? '$' + l0.credit.toFixed(0) + ' credit' : '$' + l0.stake.toFixed(2);
+          const roiPct = t.roi === Infinity ? 'INF' : (t.roi * 100).toFixed(0) + '%';
+          return `<div class="trade-card" data-idx="${i}">
+            <div class="rank">#${i + 1} · ${t.opp.type.replace('_', ' ').toUpperCase()}</div>
+            <div class="game">${t.opp.market?.name || 'Market'}</div>
+            <div class="profit-row">
+              <div class="profit-box">
+                <div class="label">You Profit</div>
+                <div class="val green">+$${e.ev.toFixed(2)}</div>
+              </div>
+              <div class="profit-box">
+                <div class="label">Cash Needed</div>
+                <div class="val yellow">$${t.cashRisk.toFixed(2)}</div>
+              </div>
+              <div class="profit-box">
+                <div class="label">Return</div>
+                <div class="val blue">${roiPct}</div>
+              </div>
+            </div>
+            <div class="bet-row"><span class="book">${book0}</span><span class="detail">${amStr(l0.odds)} · ${stake0}</span></div>
+            <div class="bet-row"><span class="book">${book1}</span><span class="detail green">${amStr(l1.odds)} · $${l1.stake.toFixed(2)}</span></div>
+            <span class="grade-badge ${gradeClass(e.stealth.grade)}">${e.stealth.grade} Square</span>
+            <div class="trade-details">
+              <h4>How to place</h4>
+              <div class="detail-row"><span class="dl">Bet 1</span><span class="dv">${book0} · ${amStr(l0.odds)} · ${stake0}</span></div>
+              <div class="detail-row"><span class="dl">Bet 2</span><span class="dv green">${book1} · ${amStr(l1.odds)} · $${l1.stake.toFixed(2)}</span></div>
+              <div class="detail-row"><span class="dl">Outcome A</span><span class="dv green">+${e.outcomes[0]?.net?.toFixed(2) || '?'}</span></div>
+              <div class="detail-row"><span class="dl">Outcome B</span><span class="dv green">+${e.outcomes[1]?.net?.toFixed(2) || '?'}</span></div>
+              <button class="place-btn" data-idx="${i}">Copy This Trade</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        document.querySelectorAll('.trade-card').forEach(card => {
+          card.addEventListener('click', e => {
+            if (e.target.closest('.place-btn')) return;
+            card.classList.toggle('open');
+          });
+        });
+        document.querySelectorAll('.place-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            showDetail(parseInt(btn.dataset.idx));
+          });
+        });
+      }
+
+      function showDetail(idx) {
+        const t = trades[idx];
+        const e = t.ev, l0 = e.legs[0], l1 = e.legs[1];
+        const book0 = DemoData.getBooks()[l0.bookId]?.name || l0.bookId;
+        const book1 = DemoData.getBooks()[l1.bookId]?.name || l1.bookId;
+        const stake0 = l0.credit > 0 ? '$' + l0.credit.toFixed(0) + ' bonus credit' : '$' + l0.stake.toFixed(2);
+        const slipText = `TRADE #${idx + 1}: ${t.opp.market?.name || '?'}\n`;
+        slipText += `${book0}: ${amStr(l0.odds)}  ${stake0}\n`;
+        slipText += `${book1}: ${amStr(l1.odds)}  $${l1.stake.toFixed(2)} cash\n`;
+        slipText += `Profit: +$${e.ev.toFixed(2)} guaranteed  |  Cash needed: $${t.cashRisk.toFixed(2)}  |  Square: ${e.stealth.grade}`;
+
+        document.getElementById('tradeList').style.display = 'none';
+        document.getElementById('detailView').style.display = 'block';
+        document.getElementById('detailView').innerHTML = `
+          <a class="back" href="#" id="backBtn">← Back to all trades</a>
+          <div style="margin:16px 0 20px;">
+            <div style="font-size:13px;color:#888;margin-bottom:4px;">${t.opp.type.replace('_', ' ').toUpperCase()}</div>
+            <div style="font-size:22px;font-weight:700;">${t.opp.market?.name || 'Market'}</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+            <div style="background:#1a1a1a;border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:10px;color:#666;text-transform:uppercase;">You Profit</div>
+              <div style="font-size:28px;font-weight:800;color:#22c55e;">+$${e.ev.toFixed(2)}</div>
+            </div>
+            <div style="background:#1a1a1a;border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:10px;color:#666;text-transform:uppercase;">Cash Needed</div>
+              <div style="font-size:28px;font-weight:800;color:#eab308;">$${t.cashRisk.toFixed(2)}</div>
+            </div>
+            <div style="background:#1a1a1a;border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:10px;color:#666;text-transform:uppercase;">Return</div>
+              <div style="font-size:28px;font-weight:800;color:#4a9eff;">${t.roi === Infinity ? '∞' : (t.roi*100).toFixed(0) + '%'}</div>
+            </div>
+          </div>
+          <div style="background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:16px;margin-bottom:12px;">
+            <div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Bet 1 — ${book0}</div>
+            <div style="font-size:32px;font-weight:800;">${amStr(l0.odds)}</div>
+            <div style="font-size:18px;color:#22c55e;font-weight:700;margin-top:4px;">Enter: ${stake0}</div>
+            ${l0.credit > 0 ? '<div style="font-size:11px;color:#4a9eff;margin-top:4px;">Bonus credit — you keep winnings only</div>' : ''}
+          </div>
+          <div style="background:#1a1a1a;border:1px solid #333;border-radius:12px;padding:16px;margin-bottom:20px;">
+            <div style="font-size:11px;color:#666;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;">Bet 2 — ${book1} (hedge)</div>
+            <div style="font-size:32px;font-weight:800;">${amStr(l1.odds)}</div>
+            <div style="font-size:18px;color:#22c55e;font-weight:700;margin-top:4px;">Enter: $${l1.stake.toFixed(2)} cash</div>
+            <div style="font-size:11px;color:#eab308;margin-top:4px;">Cash bet — opposite side</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+            <div style="background:#1a1a1a;border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:11px;color:#888;">${e.outcomes[0]?.label || 'Outcome 1'}</div>
+              <div style="font-size:22px;font-weight:800;color:#22c55e;">+$${e.outcomes[0]?.net?.toFixed(2) || '0'}</div>
+            </div>
+            <div style="background:#1a1a1a;border-radius:10px;padding:14px;text-align:center;">
+              <div style="font-size:11px;color:#888;">${e.outcomes[1]?.label || 'Outcome 2'}</div>
+              <div style="font-size:22px;font-weight:800;color:#22c55e;">+$${e.outcomes[1]?.net?.toFixed(2) || '0'}</div>
+            </div>
+          </div>
+          <button class="copy-btn" id="copyBtn">Copy Trade to Clipboard</button>
+          <div class="copy-msg" id="copyMsg">Copied!</div>
+          <button class="copy-btn" id="saveBtn" style="background:#84cc16;margin-top:10px;">Save to My Bets</button>
+          <div class="copy-msg" id="saveMsg" style="color:#84cc16;">Saved!</div>
+          <div class="slip" id="slip">${slipText}</div>
+        `;
+
+        document.getElementById('backBtn').addEventListener('click', e => { e.preventDefault(); renderList(); });
+        document.getElementById('copyBtn').addEventListener('click', () => {
+          navigator.clipboard.writeText(slipText).catch(() => {});
+          const msg = document.getElementById('copyMsg');
+          msg.style.display = 'block';
+          setTimeout(() => msg.style.display = 'none', 2000);
+        });
+        // Save trade to my bets
+        const saveBtn = document.getElementById('saveBtn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', () => {
+            const bets = DemoData.getSavedBets();
+            bets.push({
+              id: 'bet-' + Date.now(),
+              market: trades[selected].opp.market?.name || 'Market',
+              type: trades[selected].opp.type,
+              legs: trades[selected].ev.legs.map(l => ({ bookId: l.bookId, odds: l.odds, stake: l.stake, credit: l.credit })),
+              ev: trades[selected].ev.ev,
+              floor: trades[selected].ev.floor,
+              grade: trades[selected].ev.stealth.grade,
+              savedAt: new Date().toISOString(),
+              status: 'open',
+            });
+            DemoData.saveBets(bets);
+            const msg2 = document.getElementById('saveMsg');
+            msg2.style.display = 'block';
+            setTimeout(() => msg2.style.display = 'none', 2000);
+          });
+        }
+      }
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

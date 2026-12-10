@@ -1,0 +1,53 @@
+============================== ung_guide_sportsbook-priming.html ==============================
+UN
+GAMBLED
+Apply →
+Sportsbook Priming (Ungambled App)
+Written by
+Drew Tabor
+← Parlay Hedging (Ungambled App)
+Guide
+· Part 21 of 22
+Partners (Business) →
+Sportsbook priming is for you if your edge at one sportsbook is much better than at the others. Target that sportsbook, and every hedge set gets a Priming option that sends it square action, while you still profit no matter what happens. Priming is part of the Ungambled App, and so of Consulting and Business, which include it.
+When to target a sportsbook
+This is especially good for you if your EV edge at one sportsbook is much better than it is at the other sportsbooks. FanDuel is the book people most often ask us to prime, so this example uses FanDuel.
+Turning it on
+On the FanDuel page, tick Target this sportsbook.
+Open the sportsbook's page from the Sportsbooks tab. Right there is the option to target the sportsbook you are on, in this case FanDuel: tick Target this sportsbook
+1
+. For every hedge set we generate, we now find a way to send square action to FanDuel.
+Account Stealth vs FanDuel Priming
+A Bally Bet signup bonus. The Account Stealth option sends nothing to FanDuel.
+Here is a Bally Bet signup bonus. Notice that the default Account Stealth option
+1
+does not have any bets at FanDuel
+2
+. It is good for priming theScore, Bally Bet and BetRivers, but it does nothing for your FanDuel account. If FanDuel is the one you care about, you would rather have a different option.
+Right after Account Stealth: FanDuel Priming, the same bonus with a two-leg parlay at FanDuel.
+Right after Account Stealth there are now priming options, one for each sportsbook you target. FanDuel Priming
+1
+uses the same Bally Bet signup bonus to send a two-leg parlay to FanDuel
+2
+.
+What gets sent to the book
+Place Bets: a $175 two-leg parlay at FanDuel with no bonus on it, hedged by the Bally Bet bonus bet.
+You are still profitable no matter what happens; that is the point of the hedging. And you are also using the bonus to send a $175 two-leg parlay into your FanDuel account
+1
+. It looks very square because it is a high-stakes parlay and it does not use any bonuses. How square a bet looks is what the
+Square Score
+measures.
+Next
+Partners (Business) →
+The Business tier is for scaling with partner accounts. How partners appear in the app, viewing a partner's bonuses and bets, and adding one with an invite code.
+APPLY TO UNGAMBLED
+Ungambled is turnkey hedge fund software, by application only. Apply, book a short call, and get your account.
+Apply →
+← Parlay Hedging (Ungambled App)
+Guide
+· Part 21 of 22
+Partners (Business) →
+UN
+GAMBLED
+© 2026 Ungambled Inc. Turnkey hedge fund software and education for sports bettors in regulated U.S. states and Ontario. Application only. 21+ in the U.S. / 19+ in Ontario. Gambling problem? Call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.
+

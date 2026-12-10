@@ -1,0 +1,51 @@
+============================== ung_guide_bankroll.html ==============================
+UN
+GAMBLED
+Apply →
+Bankroll
+Written by
+Drew Tabor
+← Open Bets
+Guide
+· Part 8 of 22
+The Sportsbook Page →
+The Sportsbooks page shows top-level numbers for your whole bankroll and a breakdown per book. Here is an audit of the demo account after the first hedge, so you can see how the deposits, the cash balances and the open bets add back up to the starting $10,000.
+The Sportsbooks page
+The Sportsbooks page: total bankroll, open bets and utilization at the top, one row per sportsbook below.
+At the top
+1
+are the top-level metrics for your entire bankroll: total bankroll, how much is in open bets, and utilization. Below that
+2
+is one row per sportsbook with its balance, plus your cash on hand.
+A quick audit
+Let's check everything that has happened so far.
+Amount
+Starting bankroll
+$10,000
+Deposited into FanDuel
+$2,000
+Deposited into DraftKings
+$5,000
+First hedge: $5 at FanDuel, $5 at DraftKings
+$10 in open bets
+DraftKings balance after the bet
+$4,995
+FanDuel balance after the bet
+$1,995
+Cash still on hand
+$3,000
+$4,995 plus $1,995 plus $3,000 in cash plus the $10 sitting in open bets adds up to the $10,000 we started with. That is how to read this screen and your top-level bankroll numbers.
+Next
+The Sportsbook Page →
+Click into a single sportsbook for your stats there: open bets, cash balance, net win or loss, bonuses used, your referral link, and the History tab.
+APPLY TO UNGAMBLED
+Ungambled is turnkey hedge fund software, by application only. Apply, book a short call, and get your account.
+Apply →
+← Open Bets
+Guide
+· Part 8 of 22
+The Sportsbook Page →
+UN
+GAMBLED
+© 2026 Ungambled Inc. Turnkey hedge fund software and education for sports bettors in regulated U.S. states and Ontario. Application only. 21+ in the U.S. / 19+ in Ontario. Gambling problem? Call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.
+

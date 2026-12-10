@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply — Quiet Fund</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site">
+      <div class="logo">QUIET <span>FUND</span></div>
+      <nav class="header-nav">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How It Works</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="site" style="max-width:600px;">
+      <div class="section-label">// apply</div>
+      <h1 class="section-title">Apply for Quiet Fund</h1>
+      <p style="color:#888;margin-bottom:32px;">Quiet Fund is application-only. We book a short call with every applicant to make sure it's a fit before setting up your account.</p>
+
+      <div id="applyForm" style="background:#141414;border:1px solid #2a2a2a;border-radius:6px;padding:24px;">
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px;">Name</label>
+          <input type="text" id="fName" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px;">Email</label>
+          <input type="email" id="fEmail" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px;">State</label>
+          <select id="fState" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+            <option value="">Select state...</option>
+            <option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option>
+            <option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option>
+            <option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option>
+            <option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option>
+            <option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option>
+            <option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option>
+            <option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option>
+            <option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option>
+            <option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option>
+            <option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option>
+            <option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option>
+            <option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option>
+            <option>Wisconsin</option><option>Wyoming</option>
+          </select>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px;">Which option?</label>
+          <select id="fOption" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+            <option value="app">Quiet Fund App — $999</option>
+            <option value="consulting">App + Consulting — $2,499</option>
+            <option value="business">Business — $999/mo</option>
+          </select>
+        </div>
+        <button class="tool-btn" style="width:100%;padding:12px;" id="submitBtn">Submit Application →</button>
+      </div>
+
+      <div id="applySuccess" style="display:none;text-align:center;padding:60px 0;">
+        <div style="font-size:48px;margin-bottom:16px;">✓</div>
+        <h2 style="font-size:20px;margin-bottom:12px;">APPLICATION RECEIVED</h2>
+        <p style="color:#888;font-size:13px;margin-bottom:24px;">We'll review your application and reach out within 2–3 business days to book a call.</p>
+        <a class="cta cta-outline" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site">
+      <p>© 2026 Quiet Fund Inc. Application only. 21+ / 19+.</p>
+      <p class="gambling">If betting stops being fun, call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const name = document.getElementById('fName').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      if (!name || !email) { alert('Please fill in your name and email.'); return; }
+      document.getElementById('applyForm').style.display = 'none';
+      document.getElementById('applySuccess').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

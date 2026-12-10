@@ -1,0 +1,433 @@
+/* Quiet Fund — App Styles. Dark, mono, UN-style. */
+:root {
+  --bg: #0d0d0d; --surface: #1a1a1a; --surface2: #252525;
+  --border: #333; --text: #e8e8e8; --muted: #888;
+  --accent: #4a9eff; --green: #22c55e; --red: #ef4444; --yellow: #eab308;
+  --mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Consolas', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; line-height: 1.6; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout shell */
+body { display: flex; flex-direction: column; }
+
+/* Header */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--surface);
+  flex-shrink: 0;
+}
+.logo { font-size: 16px; font-weight: 700; letter-spacing: 0.1em; }
+.logo span { color: var(--accent); }
+.nav { display: flex; gap: 2px; }
+.nav button {
+  background: none; border: none; color: var(--muted); font-family: var(--mono);
+  font-size: 12px; padding: 6px 14px; cursor: pointer; border-radius: 4px;
+}
+.nav button:hover { color: var(--text); background: var(--surface2); }
+.nav button.active { color: var(--text); background: var(--surface2); }
+.header-meta { font-size: 11px; color: var(--muted); }
+
+/* Main scroll area */
+.main {
+  flex: 1; min-height: 0;
+  max-width: 1100px; margin: 0 auto; padding: 24px;
+  width: 100%;
+}
+
+/* Feed banner */
+.feed-banner {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px 16px; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; color: var(--muted); flex-shrink: 0;
+}
+.feed-banner strong { color: var(--text); }
+
+/* Tab panels — each scrolls independently */
+.panel { display: none; height: 100%; }
+.panel.active { display: flex; flex-direction: column; overflow-y: auto; }
+
+/* Pagination */
+.pagination {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 16px 0 8px; flex-shrink: 0;
+}
+.pagination button {
+  background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+  font-family: var(--mono); font-size: 11px; padding: 4px 12px; border-radius: 3px;
+  cursor: pointer;
+}
+.pagination button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.pagination button:disabled { opacity: 0.3; cursor: default; }
+.pagination .page-info { font-size: 11px; color: var(--muted); min-width: 80px; text-align: center; }
+
+/* Hedge cards */
+.hedge-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  margin-bottom: 12px; overflow: hidden; flex-shrink: 0;
+}
+.hedge-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; cursor: pointer;
+}
+.hedge-card-header:hover { background: var(--surface2); }
+.hedge-card-title { font-size: 13px; font-weight: 600; }
+.hedge-card-meta { display: flex; gap: 16px; font-size: 11px; color: var(--muted); }
+.hedge-card-meta .ev { color: var(--green); }
+.hedge-card-meta .floor { color: var(--yellow); }
+.grade-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
+.grade-Aplus { background: #22c55e22; color: #22c55e; }
+.grade-A { background: #16a34a22; color: #16a34a; }
+.grade-Bplus { background: #84cc1622; color: #84cc16; }
+.grade-B { background: #eab30822; color: #eab308; }
+.grade-Cplus { background: #f9731622; color: #f97316; }
+.grade-C { background: #ef444422; color: #ef4444; }
+.grade-D { background: #dc262622; color: #dc2626; }
+.grade-F { background: #7f1d1d22; color: #7f1d1d; }
+
+.hedge-card-body { padding: 0 16px 16px; display: none; }
+.hedge-card.open .hedge-card-body { display: block; }
+
+.legs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.leg-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; padding: 10px 12px; }
+.leg-card .book { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 4px; }
+.leg-card .odds { font-size: 18px; font-weight: 700; }
+.leg-card .stake { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.leg-card .payout { font-size: 11px; color: var(--green); margin-top: 2px; }
+.leg-card .bonus-tag { display: inline-block; background: var(--accent); color: #000; font-size: 9px; padding: 1px 4px; border-radius: 2px; margin-left: 6px; vertical-align: middle; }
+.leg-launch { margin-top: 8px; }
+.leg-launch button { background: var(--accent); border: none; color: #000; font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 3px; cursor: pointer; }
+.leg-launch button:hover { opacity: 0.85; }
+
+.outcomes-section { margin: 12px 0; }
+.outcomes-section summary { cursor: pointer; font-size: 12px; color: var(--muted); padding: 4px 0; }
+.outcome-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.outcome-row:last-child { border-bottom: none; }
+.outcome-row .net.positive { color: var(--green); }
+.outcome-row .net.negative { color: var(--red); }
+
+.stake-pills { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.stake-pill { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 3px; cursor: pointer; }
+.stake-pill:hover, .stake-pill.active { border-color: var(--accent); color: var(--accent); }
+
+.per-book { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.per-book h4 { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.per-book-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; font-size: 12px; }
+
+/* My Bets */
+.bet-list { display: flex; flex-direction: column; gap: 8px; }
+.bet-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 12px 16px; }
+.bet-item .bet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.bet-item .bet-status { font-size: 10px; padding: 2px 6px; border-radius: 3px; }
+.bet-status.open { background: #eab30822; color: #eab308; }
+.bet-status.settled { background: #22c55e22; color: #22c55e; }
+.bet-status.lost { background: #ef444422; color: #ef4444; }
+
+/* Sportsbooks */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.book-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 14px; }
+.book-card .book-name { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.book-card .book-detail { font-size: 11px; color: var(--muted); }
+.book-card .book-balance { font-size: 14px; font-weight: 700; color: var(--green); margin-top: 6px; }
+.book-target { margin-top: 8px; }
+.book-target button { background: none; border: 1px solid var(--border); color: var(--muted); font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 3px; cursor: pointer; }
+.book-target button.targeted { border-color: var(--accent); color: var(--accent); }
+
+/* Bankroll */
+.bankroll-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.bankroll-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; }
+.bankroll-box .label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.bankroll-box .value { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.bankroll-box .value.green { color: var(--green); }
+.bankroll-box .value.red { color: var(--red); }
+
+/* Settings */
+.settings-section { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 16px; }
+.settings-section h3 { font-size: 13px; margin-bottom: 12px; }
+.form-row { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-end; }
+.form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.form-group label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.form-group input, .form-group select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); font-family: var(--mono); font-size: 12px; padding: 6px 10px; border-radius: 4px; }
+.btn { background: var(--accent); border: none; color: #000; font-family: var(--mono); font-size: 12px; padding: 7px 16px; border-radius: 4px; cursor: pointer; font-weight: 600; }
+.btn:hover { opacity: 0.9; }
+.btn-outline { background: none; border: 1px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+.btn-danger { background: var(--red); color: #fff; }
+
+/* Empty state */
+.empty { text-align: center; padding: 40px; color: var(--muted); font-size: 12px; }
+
+/* Responsive */
+@media (max-width: 700px) {
+  .legs-grid { grid-template-columns: 1fr; }
+  .bankroll-summary { grid-template-columns: 1fr 1fr; }
+  .header { flex-direction: column; gap: 8px; }
+  .main { padding: 16px; }
+}
+
+/* Exact bet instructions */
+.dk-summary {
+  background: linear-gradient(135deg, #0d2a1a 0%, #0a1f14 100%);
+  border: 2px solid #22c55e;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.dk-summary-title {
+  font-size: 11px;
+  color: #22c55e;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.dk-instruction {
+  margin-bottom: 10px;
+}
+.dk-instruction:last-child { margin-bottom: 0; }
+.dk-book-label {
+  font-size: 9px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.dk-bet-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.dk-side {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8e8e8;
+}
+.dk-odds {
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a9eff;
+}
+.dk-cash-note {
+  font-size: 11px;
+  color: #eab308;
+  margin-bottom: 2px;
+}
+.dk-payout {
+  font-size: 11px;
+  color: #22c55e;
+}
+.dk-divider {
+  height: 1px;
+  background: #22c55e33;
+  margin: 10px 0;
+}
+.dk-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #22c55e33;
+  font-size: 12px;
+  color: #888;
+}
+.dk-total strong {
+  font-size: 16px;
+  color: #e8e8e8;
+}
+.dk-profit {
+  font-size: 13px;
+  color: #22c55e;
+  font-weight: 700;
+}
+.leg-card-dk {
+  border-color: #22c55e;
+  background: #0d2a1a;
+}
+
+/* Make money filter button */
+.btn-filter {
+  background: var(--green);
+  color: #000;
+  border: none;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-filter:hover { opacity: 0.85; }
+.btn-filter.active {
+  background: var(--red);
+  color: #fff;
+}
+
+/** Step-by-step bet instructions */
+.dk-summary {
+  background: linear-gradient(135deg, #0d2a1a 0%, #0a1f14 100%);
+  border: 2px solid #22c55e;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 10px 0;
+}
+.dk-summary-title {
+  font-size: 12px;
+  color: #22c55e;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  margin-bottom: 14px;
+  text-align: center;
+}
+.dk-step {
+  background: #1a3a2a;
+  border: 1px solid #22c55e44;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.dk-step:last-child { margin-bottom: 0; }
+.dk-step-header {
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.dk-step-detail {
+  font-size: 13px;
+  color: #e8e8e8;
+  padding: 3px 0;
+}
+.dk-step-detail.dk-bonus {
+  color: #4a9eff;
+}
+.dk-step-detail.dk-cash {
+  color: #eab308;
+}
+.dk-step-detail.dk-payout {
+  color: #22c55e;
+  font-weight: 600;
+}
+.dk-step-arrow {
+  text-align: center;
+  font-size: 18px;
+  color: #22c55e;
+  margin: 8px 0;
+}
+.dk-result {
+  background: linear-gradient(135deg, #22c55e22, #16a34a22);
+  border: 2px solid #22c55e;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+  text-align: center;
+}
+.dk-result-label {
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.dk-result-cash {
+  font-size: 13px;
+  color: #eab308;
+  margin-bottom: 4px;
+}
+.dk-result-profit {
+  font-size: 20px;
+  color: #22c55e;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.dk-result-roi {
+  font-size: 12px;
+  color: #84cc16;
+}
+.leg-card-dk {
+  border-color: #22c55e;
+  background: #0d2a1a;
+}
+
+/* Best Trades Section */
+.best-trades-section {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.best-trades-section h3 {
+  margin: 0 0 15px 0;
+  color: #ffd700;
+  font-size: 18px;
+  text-align: center;
+}
+
+.best-trade-card {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.best-trade-card:last-child {
+  margin-bottom: 0;
+}
+
+.best-trade-rank {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffd700;
+  margin-right: 15px;
+  min-width: 40px;
+  text-align: center;
+}
+
+.best-trade-info {
+  flex: 1;
+}
+
+.best-trade-market {
+  font-weight: bold;
+  color: #fff;
+  font-size: 14px;
+}
+
+.best-trade-ev {
+  color: #4ade80;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.best-trade-steps {
+  text-align: right;
+  margin-right: 15px;
+}
+
+.best-trade-step {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 2px;
+}
+
+.best-trade-profit {
+  font-size: 16px;
+  font-weight: bold;
+  color: #22c55e;
+  min-width: 80px;
+  text-align: right;
+}

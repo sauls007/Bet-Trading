@@ -1,0 +1,186 @@
+============================== ung_syndicate.html ==============================
+UN
+GAMBLED
+// For Syndicate Operators
+Apply →
+// Built for syndicate operators
+LIMITED ACCOUNTS
+KILL YOUR MARGIN.
+Every client account has an expiration date set by someone else's risk desk. Ungambled pushes that date out by
+using new-account bonuses to profile your partner accounts as square
+— a longer account lifetime before you're limited or banned. We do the math, you place the bets.
+More sharp handle per account is more revenue for you.
+A+
+to F
+a Square Score™ on every hedge set
+4
+partner accounts on Business, 5 accounts in all
+1
+dashboard for your whole operation
+// Apply
+TELL US ABOUT YOUR OPERATION.
+Tell us about your operation. We review every application and book a call with the ones that fit.
+Apply →
+A two-minute application. Then a call, one monthly invoice, and your account.
+Square Score™
+on every bet — square vs. sharp
+·
+Combinatorics
+— not statistical modeling
+·
+What to bet
+where, and how much
+·
+Business features
+built in real time — tell us what you need
+·
+Square Score™
+on every bet — square vs. sharp
+·
+Combinatorics
+— not statistical modeling
+·
+What to bet
+where, and how much
+·
+Business features
+built in real time — tell us what you need
+·
+// The math you already run
+A LIMITED ACCOUNT IS
+A CLOSED REVENUE LINE.
+Sportsbooks are actively trying to shut you down. It's a game of cat and mouse, and it costs you real revenue.
+When new accounts get limited or even banned, you hustle to backfill: new accounts, new partners, more onboarding, more of your time lost.
+You've assumed you have to place unprofitable bets to prime your accounts, but there's a better way. Using bonus hedging to look square immediately after opening accounts provides more time and more revenue, and it's the key problem Ungambled solves.
+01 //
+Revenue per partner = your edge × the sharp handle the account takes
+You're trying to maximize revenue per partner account, not just your per-bet edge.
+02 //
+Lifespan is a function of how your bets read
+Sportsbooks don't limit winners. They limit accounts that look sharp. Those are different things, and the difference is where the extra sharp handle is.
+03 //
+Every $1 of square handle gets you $1 of sharp handle.
+Our rule of thumb, and individual results vary: run $100K of square bets through a new account and you should get $100K+ of sharp handle before anyone notices. More, larger bonuses on top of that = more revenue for you per partner.
+Apply →
+// What Ungambled does (and OddsJam/DarkHorse Odds don't)
+WE DON'T JUST HAND YOU STATS.
+WE HAND YOU THE BETS.
+You don't need another odds screen with calculators. Computers can and should be doing the analysis and calculations for you — all you need to do is place the bets the software recommends based on your bonuses.
+// The mechanism
+THE SQUARE
+SCORE
+™
+Every hedge set Ungambled surfaces carries a Square Score™:
+a letter grade from A+ to F for how square it looks
+to the book watching it.
+It's built from the things a risk desk actually reads —
+stake size, timing close to game start, main lines and popular markets, recreational sportsbooks
+— with a per-book breakdown behind every grade. The Account Stealth category surfaces the squarest sets first.
+We get there with
+combinatorics
+, not statistical modeling. We use the extra profit margin from bonuses to offset the vigs from the square bets while keeping you profitable via hedging. Good statistical modeling leaves a fingerprint: closing line value (CLV). Our Square Score™ is the
+anti-CLV metric
+: it keeps you looking square while still profiting.
+// The operator plan
+UNGAMBLED BUSINESS.
+$999/MO.
+Invoiced monthly ·
+by application
+Business is for after you've run the Ungambled App for eight weeks with your own accounts and want to scale by partnering with people who have unopened sportsbook accounts. It's the same system, rinse and repeat, on one dashboard.
+01 // Included
+EVERYTHING IN THE UNGAMBLED APP
+Account Stealth and the Square Score™, Bonus Farming, CLV tracking, two-leg parlay hedging and sportsbook priming — for you and for every partner.
+02 // Capacity
+UP TO 4 PARTNER ACCOUNTS
+5 accounts in all, counting yours.
+That's five at one time, not five in absolute terms — remove a partner and add another when their bonus run is done.
+03 // Partners
+THEIR OWN LOGIN, FULL APP ACCESS
+Partners join from a one-time invite code at
+no extra charge
+. They get their own login and full Ungambled App access; you see their sportsbooks, bonuses, hedges and bets. They never see yours.
+04 // Dashboard
+ONE DASHBOARD
+One place for your whole operation — every partner's bankroll and open bets, so you can check they're placing the right bets and coach them.
+We're building Business features in real time
+— apply and tell us what you need.
+Account tab on Business: the Partners row
+Partners page: view any partner's account
+One-time invite code, expires in 7 days
+Compare the products →
+Partners walkthrough →
+Apply →
+// Built for Operators
+OPERATORS AT BETBASH
+TOLD US WHAT TO BUILD.
+Ungambled went to BetBash to talk about our unique solution. What we got was a long line of syndicate operators asking the same question:
+how do I keep my partners' accounts alive longer?
+Not "how do I find more edge." Not "how do I calculate a hedge." They have those. They're losing revenue to limits and bans.
+This is exactly what Ungambled fixes for operators. Do you have a unique feature request?
+Tell us what you need to serve your syndicate and we'll build it
+— the client views, the reporting, the workflow around how you actually run your partner betting operations.
+// What we hear from syndicates:
+"WE DON'T HAVE AN EDGE PROBLEM. WE HAVE AN ACCOUNT LONGEVITY PROBLEM."
+— The recurring conversation at BetBash
+Ungambled founder Drew Tabor on stage at BetBash 2026
+// Is this for you?
+WHO THIS IS FOR.
+WHO IT ISN'T.
+// A fit
+YOU'RE RUNNING AN OPERATION (OR WANT TO START)
+You
+operate a syndicate
+as your business
+You think in
+partner accounts, capacity, and monthly recurring revenue
+You've watched accounts get limited and realized it's costing you serious revenue
+You and your clients are in
+states/provinces with legal, regulated sports betting
+Your capacity is limited and you need a tool that will do the hard work of looking square for you
+You're interested in starting a syndicate but don't have partners yet
+// Not a fit
+NOT YET
+You bet for yourself only and have no client operation —
+the Ungambled App is the right door
+You're in a state/province without legal, regulated sports betting
+// Fair questions
+YOU'RE GOING TO
+ASK THESE ANYWAY.
+// Question 01
+"Does this actually extend account life? By how much?"
+That's what the stealth features are for:
+a longer account lifetime before you're limited or banned
+, and higher-value bonuses because the books think they're looking at a square. Our rule of thumb:
+every $1 of square handle on the front end of an account gets you $1 of sharp handle on the back end
+. Run $100K of square bets through an account and you should get $100K+ of sharp handle before anyone notices. It's a rule of thumb, not a guarantee, and individual results vary with the book and with how sharp the back-end action looks.
+How do we do it? We use a type of math called combinatorics rather than statistical modeling. Instead of calculating probabilities, we search for hedge sets that fit the stealth criteria and lock in the profit with the hedge itself.
+// Question 02
+"Why would I use Ungambled vs. ProfitDuel/DarkHorseOdds/OddsJam?"
+They have odds screens and calculators.
+We find hedge sets built for account stealth, from the accounts and bonuses you actually hold, and grade every one A+ to F
+— then put each bet in your bet slip at the book. The difference is optimized personalization vs. jack-of-all-trades-master-of-none general tooling.
+// Question 03
+"What does it cost?"
+Ungambled Business is $999/mo
+— everything in the Ungambled App plus up to 4 partner accounts, 5 accounts in all, on one dashboard. It is by application: apply, we book a call, and Business is invoiced monthly by Ungambled Inc. via Mercury, payable by ACH or wire and due on receipt. Access pauses if an invoice is unpaid after 30 days.
+Running a larger operation than five accounts? Say so in your application and we'll scope it with you on the call.
+// Question 04
+"Is any of this a problem legally?"
+Hedging promotional offers is legal in regulated U.S. states and Ontario. You're using publicly advertised offers as designed, and your partners place their own bets.
+The books don't love it, but it's their own offer.
+We work with operators in regulated states/provinces only.
+// Apply
+PUSH THE SHUTOFF
+DATE
+OUT.
+Tell us how many clients you're running and what your accounts look like today. We read every application, book a call with the ones that fit, and come back with what Ungambled does for your operation.
+Apply →
+For operators in U.S. states and Canadian provinces with legal, regulated sports betting. Must be 21+ (U.S.) or 19+ (Ontario).
+UN
+GAMBLED
+© 2026 Ungambled Inc. Turnkey hedge fund software and education for operators in regulated U.S. states and Ontario. Application only. Individual results vary. Product and pricing references to third-party tools reflect their publicly stated positioning. 21+ in the U.S. / 19+ in Ontario. Gambling problem? Call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.
+Skool
+LinkedIn
+Privacy Policy
+Terms of Use
+

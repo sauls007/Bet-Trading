@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiet Fund — Hedge Fund for Sports Bonuses</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">QUIET <span>FUND</span></div>
+    <nav class="nav">
+      <button class="active" data-tab="hedges">Hedges</button>
+      <button data-tab="bets">My Bets</button>
+      <button data-tab="books">Sportsbooks</button>
+      <button data-tab="bankroll">Bankroll</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <div class="header-meta" id="feedStatus">sample feed · <span id="feedTime"></span></div>
+  </header>
+
+  <main class="main">
+    <!-- HEDGES TAB -->
+    <div class="panel active" id="panel-hedges">
+      <div class="feed-banner">
+        <span><strong>SAMPLE FEED</strong> — odds are illustrative. Add your own lines in Settings.</span>
+        <span id="oppCount"></span>
+        <span id="refreshIndicator" style="font-size:11px;color:#666;"></span>
+        <button id="makeMoneyFilter" class="btn-filter">MAKE MONEY ONLY</button>
+      </div>
+      <div id="bestTradesContainer"></div>
+      <div id="hedgeFeed"></div>
+      <div class="empty" id="hedgeEmpty" style="display:none">No opportunities. Add bonuses in Settings → Add Your Own Bonus.</div>
+    </div>
+
+    <!-- MY BETS TAB -->
+    <div class="panel" id="panel-bets">
+      <h2 style="margin-bottom:16px;font-size:14px;">SAVED BETS</h2>
+      <div class="bet-list" id="betList"></div>
+      <div class="empty" id="betEmpty" style="display:none">No bets saved yet. Place a hedge and click Save Bets.</div>
+    </div>
+
+    <!-- SPORTSBOOKS TAB -->
+    <div class="panel" id="panel-books">
+      <h2 style="margin-bottom:16px;font-size:14px;">YOUR SPORTSBOOKS</h2>
+      <div class="book-grid" id="bookGrid"></div>
+    </div>
+
+    <!-- BANKROLL TAB -->
+    <div class="panel" id="panel-bankroll">
+      <h2 style="margin-bottom:16px;font-size:14px;">BANKROLL</h2>
+      <div class="bankroll-summary" id="bankrollSummary"></div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="panel" id="panel-settings">
+      <h2 style="margin-bottom:16px;font-size:14px;">SETTINGS</h2>
+
+      <div class="settings-section">
+        <h3>ADD YOUR OWN BONUS</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Book</label>
+            <select id="bonusBook">
+              <option value="draftkings">DraftKings</option>
+              <option value="fanduel">FanDuel</option>
+              <option value="betmgm">BetMGM</option>
+              <option value="caesars">Caesars</option>
+              <option value="betrivers">BetRivers</option>
+              <option value="ballybet">Bally Bet</option>
+              <option value="espnbet">ESPN Bet</option>
+              <option value="hardrock">Hard Rock</option>
+              <option value="bet365">bet365</option>
+              <option value="fanatics">Fanatics</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="bonusType">
+              <option value="free_bet">Free Bet (credit)</option>
+              <option value="no_sweat">No-Sweat (refund if loses)</option>
+              <option value="bet_and_get">Bet-and-Get</option>
+              <option value="qualify_bets">Qualify Bets (bet $X get $Y)</option>
+              <option value="deposit_bonus">Deposit Bonus</option>
+              <option value="profit_boost">Profit Boost</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount ($)</label>
+            <input type="number" id="bonusAmount" value="50" min="1">
+          </div>
+          <div class="form-group">
+            <label>Min Odds (decimal)</label>
+            <input type="number" id="bonusMinOdds" value="1.5" min="1.01" step="0.01">
+          </div>
+          <button class="btn" id="addBonusBtn">Add Bonus</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>YOUR BONUSES</h3>
+        <div id="bonusList"></div>
+      </div>
+
+      <div class="settings-section">
+        <h3>BANKROLL ALLOCATION</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Total</label><input type="number" id="bkTotal" value="10000"></div>
+          <div class="form-group"><label>DraftKings</label><input type="number" id="bkDK" value="5000"></div>
+          <div class="form-group"><label>FanDuel</label><input type="number" id="bkFD" value="2000"></div>
+          <div class="form-group"><label>BetMGM</label><input type="number" id="bkMGM" value="2000"></div>
+          <div class="form-group"><label>Reserve</label><input type="number" id="bkReserve" value="1000"></div>
+          <button class="btn" id="saveBankrollBtn">Save</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>DATA</h3>
+        <button class="btn btn-outline" id="resetBtn">Reset All Data</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- PLACE BETS MODAL -->
+  <div id="placeBetsModal" style="display:none;position:fixed;inset:0;background:#000000cc;z-index:100;align-items:center;justify-content:center;">
+    <div style="background:#1a1a1a;border:1px solid #333;border-radius:8px;padding:24px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;">
+      <h3 style="margin-bottom:16px;font-size:14px;">PLACE BETS</h3>
+      <div id="placeBetsContent"></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <button class="btn" id="saveBetsBtn">Save Bets</button>
+        <button class="btn btn-outline" id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/odds.js"></script>
+  <script src="assets/js/stealth.js"></script>
+  <script src="assets/js/hedge.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

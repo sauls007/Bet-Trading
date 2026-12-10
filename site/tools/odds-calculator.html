@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odds Calculator — Quiet Fund</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site">
+      <div class="logo">QUIET <span>FUND</span></div>
+      <nav class="header-nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="site">
+      <div class="section-label">// tools / odds calculator</div>
+      <h1 class="section-title">Odds Calculator</h1>
+      <p style="color:#888;margin-bottom:32px;">Convert between American, decimal, and implied probability formats. All math runs in your browser.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">American Odds</label>
+            <input type="text" id="amInput" placeholder="e.g. -150 or +200" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Decimal Odds</label>
+            <input type="number" id="decInput" placeholder="e.g. 1.67 or 3.00" step="0.01" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Stake ($)</label>
+            <input type="number" id="stakeInput" value="100" min="1" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">True Probability (%)</label>
+            <input type="number" id="probInput" placeholder="e.g. 60" step="1" min="1" max="99" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+          </div>
+        </div>
+        <div>
+          <div class="tool-result" id="calcResult">
+            <div id="calcResultBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site">
+      <p>© 2026 Quiet Fund Inc. For education only. 21+ / 19+.</p>
+      <p class="gambling">If betting stops being fun, call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.</p>
+    </div>
+  </footer>
+
+  <script src="../app/assets/js/odds.js"></script>
+  <script>
+    const Odds = globalThis.Odds;
+    function calc() {
+      const amStr = document.getElementById('amInput').value.trim();
+      const decStr = document.getElementById('decInput').value.trim();
+      const stake = parseFloat(document.getElementById('stakeInput').value) || 100;
+      const truePct = parseFloat(document.getElementById('probInput').value);
+
+      let am = amStr ? Odds.amToDec(amStr) : null;
+      let dec = decStr ? parseFloat(decStr) : null;
+
+      if (am && !dec) dec = am;
+      else if (dec && !am) am = Odds.decToAm(dec);
+
+      const b = document.getElementById('calcResultBody');
+      let html = '';
+
+      if (am) {
+        const prob = Odds.amToProb(am);
+        html += '<div class="row"><span>Decimal</span><span class="val">' + dec.toFixed(4) + '</span></div>';
+        html += '<div class="row"><span>Implied Probability</span><span class="val">' + (prob*100).toFixed(2) + '%</span></div>';
+        html += '<div class="row"><span>Net Profit ($' + stake + ')</span><span class="val green">+$' + (stake * (dec-1)).toFixed(2) + '</span></div>';
+        html += '<div class="row"><span>Total Payout</span><span class="val">$' + (stake * dec).toFixed(2) + '</span></div>';
+      }
+
+      if (truePct > 0 && am) {
+        const trueProb = truePct / 100;
+        const kelly = Odds.kelly(trueProb, dec);
+        const ev = trueProb * stake * (dec - 1) - (1 - trueProb) * stake;
+        html += '<div class="row"><span>EV ($' + stake + ', ' + truePct + '% true)</span><span class="val ' + (ev >= 0 ? 'green' : 'red') + '">' + (ev >= 0 ? '+' : '') + '$' + ev.toFixed(2) + '</span></div>';
+        html += '<div class="row"><span>Kelly Fraction</span><span class="val">' + (kelly*100).toFixed(2) + '%</span></div>';
+      }
+
+      document.getElementById('calcResultBody').innerHTML = html || '<div style="color:#555;font-size:12px;">Enter American or decimal odds above.</div>';
+    }
+
+    ['amInput','decInput','stakeInput','probInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calc);
+    });
+    calc();
+  </script>
+</body>
+</html>

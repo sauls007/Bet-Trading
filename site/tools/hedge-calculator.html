@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hedge Calculator — Quiet Fund</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site">
+      <div class="logo">QUIET <span>FUND</span></div>
+      <nav class="header-nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="site">
+      <div class="section-label">// tools / hedge calculator</div>
+      <h1 class="section-title">Hedge & Bonus Calculator</h1>
+      <p style="color:#888;margin-bottom:32px;">Pick a bonus type, enter the terms, and see the exact hedge — and the profit you lock in regardless of who wins. All math runs in your browser.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div>
+          <div style="margin-bottom:16px;">
+            <label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:6px;">Bonus Type</label>
+            <select id="calcType" style="width:100%;background:#1e1e1e;border:1px solid #2a2a2a;color:#e0e0e0;font-family:monospace;font-size:13px;padding:8px 12px;border-radius:4px;">
+              <option value="free_bet">Free Bet (credit)</option>
+              <option value="arb">Arbitrage (no bonus)</option>
+              <option value="no_sweat">No-Sweat</option>
+            </select>
+          </div>
+          <div id="calcInputs"></div>
+          <button class="tool-btn" style="margin-top:16px;width:100%;padding:12px;" id="calcBtn">Calculate →</button>
+        </div>
+        <div>
+          <div class="tool-result" id="calcResult" style="display:none;">
+            <div id="calcResultBody"></div>
+          </div>
+          <p style="color:#555;font-size:11px;margin-top:16px;">Stakes are exact. In practice, round your bets to look like a normal customer. Figures assume both bets are placed before the price moves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site">
+      <p>© 2026 Quiet Fund Inc. For education only. Not financial or legal advice. 21+ / 19+.</p>
+      <p class="gambling">If betting stops being fun, call or text 1-800-GAMBLER (U.S.) or ConnexOntario 1-866-531-2600.</p>
+    </div>
+  </footer>
+
+  <script src="../app/assets/js/odds.js"></script>
+  <script src="../app/assets/js/hedge.js"></script>
+  <script>
+    const Odds = globalThis.Odds;
+    const Hedge = globalThis.Hedge;
+
+    function buildInputs(type) {
+      const c = document.getElementById('calcInputs');
+      if (type === 'free_bet') {
+        c.innerHTML =
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Credit ($)</label><input type="number" id="ciCredit" value="100" min="1"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Free Bet Odds (American)</label><input type="text" id="ciFreeOdds" value="+200"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Hedge Odds (American, opposite side)</label><input type="text" id="ciHedgeOdds" value="-150"></div>';
+      } else if (type === 'arb') {
+        c.innerHTML =
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Total Stake ($)</label><input type="number" id="ciCredit" value="100" min="1"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Side A Odds (American)</label><input type="text" id="ciFreeOdds" value="-110"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Side B Odds (American)</label><input type="text" id="ciHedgeOdds" value="-110"></div>';
+      } else {
+        c.innerHTML =
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Qualifier Stake ($)</label><input type="number" id="ciCredit" value="10" min="1"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Qualifier Odds (American)</label><input type="text" id="ciFreeOdds" value="-110"></div>' +
+          '<div style="margin-bottom:12px;"><label style="font-size:10px;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:4px;">Hedge Odds (American, opposite)</label><input type="text" id="ciHedgeOdds" value="-110"></div>';
+      }
+    }
+
+    document.getElementById('calcType').addEventListener('change', e => buildInputs(e.target.value));
+    buildInputs('free_bet');
+
+    document.getElementById('calcBtn').addEventListener('click', () => {
+      const type = document.getElementById('calcType').value;
+      const credit = parseFloat(document.getElementById('ciCredit').value) || 0;
+      const freeAm = document.getElementById('ciFreeOdds').value.trim();
+      const hedgeAm = document.getElementById('ciHedgeOdds').value.trim();
+      const dF = Odds.amToDec(freeAm);
+      const dH = Odds.amToDec(hedgeAm);
+      if (!dF || !dH || dF <= 1 || dH <= 1) { alert('Invalid odds.'); return; }
+
+      const r = document.getElementById('calcResult');
+      const b = document.getElementById('calcResultBody');
+      r.style.display = 'block';
+
+      if (type === 'free_bet') {
+        const sH = credit * (dF - 1) / dH;
+        const locked = credit * (dF - 1) - sH * (dH - 1);
+        const payout = sH * dH;
+        const conversion = locked > 0 ? (locked / credit * 100).toFixed(1) : '0.0';
+        b.innerHTML =
+          '<div class="row"><span>Free bet stake</span><span class="val">$' + credit.toFixed(2) + ' @ ' + freeAm + '</span></div>' +
+          '<div class="row"><span>Hedge stake</span><span class="val">$' + sH.toFixed(2) + ' @ ' + hedgeAm + '</span></div>' +
+          '<div class="row"><span>Cash locked</span><span class="val red">-$' + locked.toFixed(2) + '</span></div>' +
+          '<div class="row"><span>Payout (either side)</span><span class="val green">$' + payout.toFixed(2) + '</span></div>' +
+          '<div class="row"><span>Net profit</span><span class="val green">+$' + (payout - credit - sH).toFixed(2) + '</span></div>' +
+          '<div class="row"><span>Conversion rate</span><span class="val">' + conversion + '%</span></div>';
+      } else if (type === 'arb') {
+        const result = Hedge.twoLegMarket(dF, dH, credit);
+        if (!result || result.roi <= 0) {
+          b.innerHTML = '<div style="color:#ef4444;font-size:13px;">No arbitrage at these odds. T = ' + result.T.toFixed(4) + ' (need < 1).</div>';
+        } else {
+          b.innerHTML =
+            '<div class="row"><span>Side A stake</span><span class="val">$' + result.sA.toFixed(2) + ' @ ' + freeAm + '</span></div>' +
+            '<div class="row"><span>Side B stake</span><span class="val">$' + result.sB.toFixed(2) + ' @ ' + hedgeAm + '</span></div>' +
+            '<div class="row"><span>Overround T</span><span class="val">' + result.T.toFixed(4) + '</span></div>' +
+            '<div class="row"><span>ROI</span><span class="val green">+' + (result.roi * 100).toFixed(2) + '%</span></div>' +
+            '<div class="row"><span>Payout (either side)</span><span class="val green">$' + result.payout.toFixed(2) + '</span></div>' +
+            '<div class="row"><span>Profit</span><span class="val green">+$' + (result.payout - credit).toFixed(2) + '</span></div>';
+        }
+      } else {
+        // no-sweat
+        const sH = credit * (dF - 1) / (dH - 1);
+        const payoutQualWin = -credit + sH * (dH - 1);
+        const payoutQualLose = -credit;
+        b.innerHTML =
+          '<div class="row"><span>Qualifier stake</span><span class="val">$' + credit.toFixed(2) + ' @ ' + freeAm + '</span></div>' +
+          '<div class="row"><span>Hedge stake</span><span class="val">$' + sH.toFixed(2) + ' @ ' + hedgeAm + '</span></div>' +
+          '<div class="row"><span>If qualifier wins</span><span class="val ' + (payoutQualWin >= 0 ? 'green' : 'red') + '">' + (payoutQualWin >= 0 ? '+' : '') + '$' + payoutQualWin.toFixed(2) + '</span></div>' +
+          '<div class="row"><span>If qualifier loses</span><span class="val">-$' + credit.toFixed(2) + ' (get bonus bet)</span></div>';
+      }
+    });
+  </script>
+</body>
+</html>
